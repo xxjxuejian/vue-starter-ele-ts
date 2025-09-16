@@ -10,6 +10,15 @@ import vueDevTools from "vite-plugin-vue-devtools";
 
 // https://vite.dev/config/
 export default defineConfig({
+  css: {
+    preprocessorOptions: {
+      // 定义全局 SCSS 变量
+      scss: {
+         // 在 每个 .scss 文件或者组件的 <style lang="scss">  编译前，自动插入这一行代码。
+        additionalData: `@use "@/styles/variables.scss" as *;`,
+      },
+    },
+  },
   plugins: [
     vue(),
     vueDevTools(),

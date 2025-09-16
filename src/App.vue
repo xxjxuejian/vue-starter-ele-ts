@@ -20,7 +20,7 @@ import HelloWorld from "./components/HelloWorld.vue";
   <RouterView />
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 header {
   max-height: 100vh;
   line-height: 1.5;
