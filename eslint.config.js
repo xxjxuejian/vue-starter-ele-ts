@@ -14,6 +14,17 @@ import prettierPlugin from "eslint-plugin-prettier"; // 运行 Prettier 规则
 
 import { defineConfig } from "eslint/config";
 
+// 解析自动导入配置
+import fs from "fs";
+let autoImportGlobals = {};
+try {
+  autoImportGlobals =
+    JSON.parse(fs.readFileSync("./.eslintrc-auto-import.json", "utf-8")).globals || {};
+} catch (error) {
+  // 文件不存在或解析错误时使用空对象
+  console.warn("Could not load auto-import globals", error);
+}
+
 // Element Plus组件
 const elementPlusComponents = {
   // Element Plus 组件添加为全局变量，避免 no-undef 报错
@@ -77,7 +88,7 @@ export default defineConfig([
         ...globals.browser, // 浏览器环境全局变量
         ...globals.node, // Node.js 环境全局变量
         ...globals.es2022, // ES2022 全局对象
-        // ...autoImportGlobals, // 自动导入的 API 函数
+        ...autoImportGlobals, // 自动导入的 API 函数
         ...elementPlusComponents, // Element Plus 组件
         // 全局类型定义，解决 TypeScript 中定义但 ESLint 不识别的问题, 示例用，请根据实际项目调整
         // ApiResponse: "readonly",

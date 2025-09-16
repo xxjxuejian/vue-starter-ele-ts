@@ -18,6 +18,13 @@ export default defineConfig({
       imports: ["vue", "pinia", "vue-router"],
       // 导入 Element Plus函数，如：ElMessage, ElMessageBox 等
       resolvers: [ElementPlusResolver()],
+
+      eslintrc: {
+        enabled: true, // 是否自动生成 eslint 规则，建议生成之后设置 false
+        filepath: "./.eslintrc-auto-import.json", // 指定自动导入函数 eslint 规则的文件
+        globalsPropValue: true,
+      },
+
       vueTemplate: true,
       // 导入函数类型声明文件路径 (false:关闭自动生成)
       // dts: false,
