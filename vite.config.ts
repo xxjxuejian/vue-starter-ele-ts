@@ -8,19 +8,22 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 
+import UnoCSS from "unocss/vite";
+
 // https://vite.dev/config/
 export default defineConfig({
   css: {
     preprocessorOptions: {
       // 定义全局 SCSS 变量
       scss: {
-         // 在 每个 .scss 文件或者组件的 <style lang="scss">  编译前，自动插入这一行代码。
+        // 在 每个 .scss 文件或者组件的 <style lang="scss">  编译前，自动插入这一行代码。
         additionalData: `@use "@/styles/variables.scss" as *;`,
       },
     },
   },
   plugins: [
     vue(),
+    UnoCSS(),
     vueDevTools(),
     AutoImport({
       // 导入 Vue 函数，如：ref, reactive, toRef 等

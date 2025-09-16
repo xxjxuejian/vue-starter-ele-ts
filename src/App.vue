@@ -15,6 +15,9 @@ import HelloWorld from "./components/HelloWorld.vue";
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </div>
+    <div class="i-svg:api"></div>
+
+    <div class="i-svg:api text-xl text-blue-500"></div>
   </header>
 
   <RouterView />
