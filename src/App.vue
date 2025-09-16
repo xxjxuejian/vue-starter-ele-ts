@@ -1,87 +1,26 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from "vue-router";
-import HelloWorld from "./components/HelloWorld.vue";
+import { useCounterStore } from "@/stores";
+
+const counterStore = useCounterStore();
+const handleClick = () => {
+  // ElMessage.success("点击了");
+  counterStore.increment();
+};
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <router-view />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
+  <!-- unocss 图标 -->
+  <div class="flex-center bg-red-100 p-4">
     <div class="i-svg:api"></div>
-
     <div class="i-svg:api text-xl text-blue-500"></div>
-  </header>
+  </div>
 
-  <RouterView />
+  <div class="flex-center p-4 gap-4">
+    <div>{{ counterStore.count }}</div>
+    <button class="cursor-pointer" @click="handleClick">点击</button>
+  </div>
 </template>
 
-<style scoped lang="scss">
-header {
-  max-height: 100vh;
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  margin-top: 2rem;
-  font-size: 12px;
-  text-align: center;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    place-items: flex-start;
-  }
-
-  nav {
-    padding: 1rem 0;
-    margin-top: 1rem;
-    margin-left: -1rem;
-    font-size: 1rem;
-    text-align: left;
-  }
-}
-</style>
+<style scoped lang="scss"></style>

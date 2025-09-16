@@ -1,5 +1,5 @@
-import { ref, computed } from "vue";
 import { defineStore } from "pinia";
+import store from "@/stores";
 
 export const useCounterStore = defineStore("counter", () => {
   const count = ref(0);
@@ -10,3 +10,10 @@ export const useCounterStore = defineStore("counter", () => {
 
   return { count, doubleCount, increment };
 });
+
+/**
+ * 在组件外使用 Pinia store 实例 @see https://pinia.vuejs.org/core-concepts/outside-component-usage.html
+ */
+export function useCounterStoreHook() {
+  return useCounterStore(store);
+}
