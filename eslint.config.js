@@ -159,6 +159,7 @@ export default defineConfig([
       "vue/component-name-in-template-casing": ["error", "PascalCase"],
       // （允许 any）。
       "@typescript-eslint/no-explicit-any": "off",
+      "vue/max-attributes-per-line": "off",
     },
   },
 
